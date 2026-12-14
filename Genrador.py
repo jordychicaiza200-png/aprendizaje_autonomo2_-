@@ -24,7 +24,15 @@ def generar_contrasena(longitud, mayus, minus, numeros, simbolos):
     secrets.SystemRandom().shuffle(obligatorios)
     return "".join(obligatorios)
 
+def mostrar_bienvenida():
+    print("\n================================")
+    print(" BIENVENIDO AL GENERADOR DE CONTRASEÑAS")
+    print("================================")
+
+
 def menu():
+    mostrar_bienvenida()
+
     while True:
         print("\n=== GENERADOR DE CONTRASEÑAS ===")
         try:
@@ -38,24 +46,32 @@ def menu():
             numeros = input("¿Incluir números? (s/n): ").lower()
             simbolos = input("¿Incluir símbolos? (s/n): ").lower()
 
-            if all(op == "n" for op in [mayus, minus, numeros, simbolos]):
+            respuestas = (mayus, minus, numeros, simbolos)
+
+            if all(op == "n" for op in respuestas):
                 print("Debe incluir al menos un tipo de carácter.")
                 continue
-
-            contrasena = generar_contrasena(
-                longitud, 
-                mayus == "s", 
-                minus == "s", 
-                numeros == "s", 
-                simbolos == "s"
-            )
+            opciones ={
+                "mayusculas": mayus == "s",
+                "minusculas": minus == "s",
+                "numeros": numeros == "s",
+                "simbolos": simbolos == "s"
+    }
+ 
+            contraseña = generar_contrasena(
+                longitud,
+                opciones["mayusculas"],
+                opciones["minusculas"],
+                opciones["numeros"],
+                opciones["simbolos"]
+    )
             
-            print("\nContraseña generada:", contrasena)
+            print("\nContraseña generada:", contraseña)
             repetir = input("¿Generar otra? (s/n): ").lower()
             if repetir == "n":
                 print("Gracias por usar el programa.")
                 break
         except ValueError:
             print("Error: ingrese un número válido.")
-
-menu()
+if __name__=="__main__":
+     menu()
